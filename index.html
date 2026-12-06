@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Liberado | Benefício Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @keyframes pulse-custom {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        .animate-pulse-custom {
+            animation: pulse-custom 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .bg-gradient-dark {
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+    </style>
+</head>
+<body class="bg-gradient-dark text-white min-h-screen flex items-center justify-center p-4 font-sans">
+
+    <div class="max-w-md w-full bg-slate-800/50 backdrop-blur-xl border border-slate-700 rounded-3xl p-8 shadow-2xl text-center">
+        
+        <!-- Ícone de Status -->
+        <div class="flex justify-center mb-6">
+            <div class="bg-green-500/20 p-4 rounded-full border border-green-500/50 animate-pulse-custom">
+                <i data-lucide="check-circle" class="text-green-400 w-12 h-12"></i>
+            </div>
+        </div>
+
+        <!-- Título e Copy -->
+        <h1 class="text-2xl font-bold mb-3 tracking-tight">
+            Acesso <span class="text-green-400">Liberado</span> com Sucesso!
+        </h1>
+        <p class="text-slate-400 mb-8 leading-relaxed">
+            Estamos redirecionando você para o nosso canal oficial no Telegram para liberar seu benefício digital.
+        </p>
+
+        <!-- Barra de Progresso Visual -->
+        <div class="w-full bg-slate-700 h-2 rounded-full mb-8 overflow-hidden">
+            <div id="progress-bar" class="bg-green-500 h-full w-0 transition-all duration-100 ease-linear"></div>
+        </div>
+
+        <!-- Botão de Ação Manual -->
+        <a id="redirect-btn" href="https://t.me/SEU_BOT_AQUI" class="flex items-center justify-center gap-3 w-full bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-2xl transition-all transform active:scale-95 shadow-lg shadow-green-900/20">
+            <i data-lucide="send" class="w-5 h-5"></i>
+            Acessar Agora no Telegram
+        </a>
+
+        <!-- Rodapé de Segurança -->
+        <div class="mt-8 flex items-center justify-center gap-2 text-slate-500 text-xs">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Conexão segura e criptografada</span>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURAÇÃO
+        const TELEGRAM_URL = "https://t.me/SEU_BOT_AQUI"; // SUBSTITUA PELO LINK DO SEU BOT
+        const REDIRECT_TIME = 3000; // Tempo em milissegundos (3 segundos)
+
+        // Inicializa ícones Lucide
+        lucide.createIcons();
+
+        // Lógica de Redirecionamento
+        window.onload = () => {
+            const progressBar = document.getElementById('progress-bar');
+            const redirectBtn = document.getElementById('redirect-btn');
+            
+            // Atualiza o link do botão
+            redirectBtn.href = TELEGRAM_URL;
+
+            // Animação da barra de progresso
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    window.location.href = TELEGRAM_URL;
+                } else {
+                    width += 1;
+                    progressBar.style.width = width + '%';
+                }
+            }, REDIRECT_TIME / 100);
+        };
+    </script>
+</body>
+</html>
